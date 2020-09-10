@@ -1,6 +1,6 @@
 # FAQ
 
-## How to run database schema update
+### How to run the database schema update script
 
 ```
 systemd-run \

@@ -26,3 +26,10 @@ systemctl start tt-rss.service
 systemctl stop tt-rss.service
 portablectl detach --now --runtime tt-rss
 ```
+
+## Run a container on the image:
+
+systemd-nspawn can start a container right from the image:
+```
+sudo systemd-nspawn -i ./tt-rss.raw bash
+```

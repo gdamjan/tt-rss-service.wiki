@@ -1,5 +1,3 @@
-# FAQ
-
 ### How to run the database schema update script
 
 ```

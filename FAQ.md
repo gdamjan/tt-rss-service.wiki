@@ -2,8 +2,9 @@
 
 ```
 systemd-run \
-  --pty \
+  --pty -M .host \
   --uid=tt-rss \
+  --property=DynamicUser=yes \
   --property=RootImage=/var/lib/portables/tt-rss.raw \
   --property=EnvironmentFile=/etc/tt-rss/config.env \
   --property=StateDirectory=tt-rss \

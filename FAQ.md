@@ -10,3 +10,15 @@ systemd-run \
   --property=StateDirectory=tt-rss \
   /usr/bin/php /srv/tt-rss/update.php --update-schema
 ```
+> Note: paths to php and update.php are a bit more complicated in the nixos image, check them out with `unsquashfs -l ...the.image.raw`
+
+### Why a portable service, why Nix
+
+A portable service, similar to a container/docker image, allows you to pack your whole application, its dependencies, the application server and its (opinionated) configuration in a single image, without needing to change your host Linux OS, and avoiding conflicts. The portable service image is also immutable and easily interchangeable.
+
+Compared to docker and other container systems, a systemd portable service has less runtime overhead, no docker runtime or daemon. It's a quite normal system service with some limitations (immutable image, DynamicUser=yes).
+
+I used Nix to build the released images, since:
+* I had to learn Nix.
+* the uwsgi-plugin-php package in Ubuntu 20.04 has an unpatched [bug](https://github.com/unbit/uwsgi/issues/2096) that crashes the PHP interpreter.
+* Nix allows me to deterministically express the whole image in its expression language, directly customize many details of php and uwsgi, and efficiently build from source only the customized packages.

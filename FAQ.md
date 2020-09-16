@@ -1,3 +1,11 @@
+### Session are too short
+
+By default, tt-rss has [sessions of 1 day](https://git.tt-rss.org/fox/tt-rss/src/master/config.php-dist#L125). You can make them last longer by runnint `systemctl edit tt-rss` to create a service drop-in, and adding this: 
+```
+[Service]
+Environment=UWSGI_PHP_CONSTANT=SESSION_COOKIE_LIFETIME=7776000
+```
+
 ### How to run the database schema update script
 
 ```

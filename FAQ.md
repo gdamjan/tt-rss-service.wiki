@@ -15,6 +15,7 @@ systemd-run \
   --property=DynamicUser=yes \
   --property=RootImage=/var/lib/portables/tt-rss.raw \
   --property=EnvironmentFile=/etc/tt-rss/config.env \
+  --property=ConfigurationDirectory=tt-rss \
   --property=StateDirectory=tt-rss \
   /usr/bin/php /srv/tt-rss/update.php --update-schema
 ```

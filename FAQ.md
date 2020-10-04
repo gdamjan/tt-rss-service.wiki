@@ -19,7 +19,6 @@ systemd-run \
   --property=StateDirectory=tt-rss \
   /usr/bin/php /srv/tt-rss/update.php --update-schema
 ```
-> Note: paths to php and update.php are a bit more complicated in the nixos image, check them out with `unsquashfs -l ...the.image.raw`
 
 ### Why a portable service, why Nix
 

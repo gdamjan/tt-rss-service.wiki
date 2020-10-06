@@ -48,3 +48,5 @@ Environment=UWSGI_SOCKET_PROTOCOL=http
 ```
 
 Now attach and run the service with no installation: `portablectl attach --runtime --now ./tt-rss_dev.raw`, the service should be available on [localhost:8800](http://localhost:8800/).
+
+The drop-ins are not needed for production use, since nginx will use the uwsgi protocol over `/run/tt-rss.sock`.

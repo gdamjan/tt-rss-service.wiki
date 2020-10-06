@@ -30,3 +30,21 @@ I used Nix to build the released images, since:
 * I had to learn Nix.
 * the uwsgi-plugin-php package in Ubuntu 20.04 has an unpatched [bug](https://github.com/unbit/uwsgi/issues/2096) that crashes the PHP interpreter.
 * Nix allows me to deterministically express the whole image in its expression language, directly customize many details of php and uwsgi, and efficiently build from source only the customized packages.
+
+This was further discussed at the [KIKA workshop](https://kika.spodeli.org/event/spodeli-znaenje-7-sozdavanje-portabilni-servisi-so-nix/).
+
+### Local testing
+
+Add a drop-in for the `tt-rss.socket` unit, to listen on TCP port 8800:
+```
+[Socket]
+ListenStream=8800
+```
+
+Add a drop-in for the `tt-rss.service` unit, to use http on the socket:
+```
+[Service]
+Environment=UWSGI_SOCKET_PROTOCOL=http
+```
+
+Now attach and run the service with no installation: `portablectl attach --runtime --now ./tt-rss_dev.raw`, the service should be available on [localhost:8800](http://localhost:8800/).

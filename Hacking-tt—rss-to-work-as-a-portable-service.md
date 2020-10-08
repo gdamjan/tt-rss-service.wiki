@@ -5,3 +5,5 @@ My solution is to provide a static [`config.php`](https://github.com/gdamjan/tt-
 * `CONFIGURATION_DIRECTORY` is provided by systemd, and the `ConfigurationDirectory=tt-rss` directive, which maps the `/etc/tt-rss/` directory from the host to the service. The file `/etc/tt-rss/config.php` is read first thing from the static `config.php` in tt-rss, so it's a good place to define the database info and the `SELF_URL_PATH` which we can't know up-front.
 
 * `STATE_DIRECTORY` is also provided by systemd, and the `StateDirectory=tt-rss` directive. systemd will create a writable directory for the service in `/var/lib/private/tt-rss/` on the host and mount that as `/var/lib/tt-rss/` in the service.
+
+I have only tested this configuration with an already initialized database. I have not tested it when the DB is empty.

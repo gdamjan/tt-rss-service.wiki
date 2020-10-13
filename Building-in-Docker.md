@@ -15,4 +15,4 @@ $ cp /result /work/tt-rss_dev.raw
 ```
 The `nix-build` command results with a symlink, called `/result`, to the built squashfs image file. You can copy it to /work to get it outside of the container.
 
-> **NOTE:** I personally prefer podman to docker, but also I've found that docker has issues when building nix projects. I presume the number of files/directories overwhelms the storage layer of docker.
+> **NOTE:** I personally prefer [podman](https://developers.redhat.com/blog/2020/09/25/rootless-containers-with-podman-the-basics/32822526/) to docker, but also I've found that docker has issues when building nix projects. I presume the number of files/directories overwhelms the storage layer of docker.

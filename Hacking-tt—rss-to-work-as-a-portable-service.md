@@ -1,4 +1,4 @@
-This is no longer needed, since tt-rss supports full configuration via environment variables.
+# ⚠️⚠️ This is no longer needed, since tt-rss supports full configuration via environment variables. ⚠️⚠️
 
 
 `tt-rss` (as many other php apps) expects to create a `config.php` file when first started. That won't work with a portable service, since the image is read-only and immutable (as is the nix-store, btw). Also the default config.php-dist file has certain assumptions about where it can store files, notably in the same directory as the php code files - which again will not work since that directory is part of the read-only and immutable image.

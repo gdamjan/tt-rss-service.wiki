@@ -2,7 +2,7 @@ All of the state is in `/var/lib/private/tt-rss/`, all of the application is in 
 
 Step by step:
 ```
-sudo systemctl stop tt-rss*
+sudo systemctl stop tt-rss.socket tt-rss.service tt-rss-update.service 
 sudo systemctl clean --what=state tt-rss
 sudo portablectl detach tt-rss_v2021-03-03
 sudo portablectl remove tt-rss_v2021-03-03

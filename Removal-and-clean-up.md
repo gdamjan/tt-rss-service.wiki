@@ -4,8 +4,8 @@ Step by step:
 ```
 sudo systemctl stop tt-rss*
 sudo systemctl clean --what=state tt-rss
-sudo portablectl detach tt-rss
-sudo portablectl remove tt-rss
+sudo portablectl detach tt-rss_v2021-03-03
+sudo portablectl remove tt-rss_v2021-03-03
 sudo rm /etc/tt-rss/config.env
 ```
 

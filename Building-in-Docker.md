@@ -3,14 +3,15 @@ You can build this project in docker/podman, using a [nixos/nix](https://hub.doc
 Here I mount my `~/src/tt-rss-service/` into the container:
 
 ```sh
-$ podman run -ti --rm \
+podman run -ti --rm \
     --net host \
     --volume ~/src/tt-rss-service:/work \
     nixos/nix:latest
 
-$ nix-build /work/default.nix
-…
-$ cp /result /work/tt-rss_dev.raw
+cd /work
+nix --extra-experimental-features 'nix-command flakes' build
+# …
+cp /result /work/tt-rss_dev.raw
 ```
 
 The `nix-build` command results with a symlink, called `/result`, to the built squashfs image file. You can copy it to /work to get it outside of the container.

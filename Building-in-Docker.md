@@ -5,10 +5,10 @@ Here I mount my `~/src/tt-rss-service/` into the container:
 ```sh
 podman run -ti --rm \
     --net host \
-    --volume ~/src/tt-rss-service:/work \
+    --volume $PWD:/work \
+    --workdir /work
     nixos/nix:latest
 
-cd /work
 nix --extra-experimental-features 'nix-command flakes' build
 # …
 cp /result /work/tt-rss_dev.raw

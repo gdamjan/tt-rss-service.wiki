@@ -6,7 +6,7 @@ Here I mount my `~/src/tt-rss-service/` into the container:
 podman run -ti --rm \
     --net host \
     --volume $PWD:/work \
-    --workdir /work
+    --workdir /work \
     nixos/nix:latest
 
 nix --extra-experimental-features 'nix-command flakes' build
